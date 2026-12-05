@@ -4,8 +4,7 @@
   padding: 0;
 }
 
-body,
-body.background {
+body, body.background {
   min-height: 100vh;
   background-color: #120b05;
   background-image:
@@ -18,7 +17,7 @@ body.background {
   font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-/* Top Navbar matching LARO NG LAHI */
+/* Top Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -117,7 +116,7 @@ body.background {
   border-color: #d99b38;
 }
 
-.btn-gold {
+.button-gold {
   width: 100%;
   padding: 13px 20px;
   background-color: #c88728;
@@ -131,17 +130,17 @@ body.background {
   transition: background-color 0.2s ease;
 }
 
-.btn-gold:hover {
+.button-gold:hover {
   background-color: #df9b36;
 }
 
-/* Three-Column Board Layout */
+
 .board-columns {
   max-width: 1200px;
   margin: 0 auto 50px;
   padding: 0 24px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 2.7fr 1fr;
   gap: 24px;
 }
 
@@ -149,7 +148,7 @@ body.background {
   height: 460px;
   background: rgba(20, 12, 5, 0.85);
   border: 1px solid rgba(217, 155, 56, 0.5);
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
 }
@@ -161,13 +160,25 @@ body.background {
   text-transform: uppercase;
   color: #d99b38;
   padding-bottom: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
   border-bottom: 1px solid rgba(217, 155, 56, 0.25);
+}
+
+.guidelines-list {
+  list-style: none;
+  color: #e6dcc8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.guidelines-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(217, 155, 56, 0.15);
 }
 
 .panel-box iframe {
   width: 100%;
-  height: 100%;
+  flex: 1;
   border: none;
   background: transparent;
 }
