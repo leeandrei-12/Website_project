@@ -6,20 +6,6 @@ const games = [
 
         description:
             "Patintero is a traditional Filipino outdoor game where two teams compete against each other. One team guards the marked lines while the opposing team attempts to cross without getting tagged.",
-
-        players:
-            "At least 6 players (3 or more players per team).",
-
-        materials:
-            "Chalk,",
-
-        instructions: [
-            "Divide the players into two teams.",
-            "Draw a rectangular grid on the ground.",
-            "One team guards the marked lines.",
-            "The other team attempts to cross without getting tagged.",
-            "Switch roles after each round."
-        ]
     },
 
     {
@@ -33,13 +19,19 @@ const games = [
     },
 
     {
-        name: "Langit Lupa",
-        image: "LL.png"
+        name: "Langit-Lupa",
+        image: "LL.png",
+        
+        description:
+            "Langit, lupa, impyerno... saksak puso, tulo and dugo... The chants begins, fingers point, and everyone waits for their fate. With every syllable, the suspense builds until one unlucky player becomes the taya. Nowhere to hide, nowhere to run! Find your langit before you're caught on the lupa. But beyond the thrilling cchase and playful screams, Langit-Lupa brings back the simple joys of childhood: playing with friends, laughing until sunset, and making memories that never grow old. A little thrill, a little nostalgia, and a whole lot of Filipino fun.",
     },
 
     {
-        name: "Tago-Taguan",
-        image: "TT.png"
+        name: "Tagu-Taguan",
+        image: "TT.png",
+
+        description:
+            "Tagu-taguan, maliwanag ang buwan, Wala sa likod, wala sa harap, Pagbilang kong sampu, nakatago na kayo: the countdown starts, “Isa, dalawa, tatlo…”, eyes close shut, and chaos quietly erupts as everyone scrambles to become invisible. Stay frozen until the coast is clear, sprint back to base before you're spotted, and whisper “Save!”. Tagu-taguan captures the pure suspense of Filipino childhood. No gadgets, no map, just moonlight, sneaky footsteps, and friends holding their breath until someone finally gives away their hiding spot.",
     },
 
     {
@@ -110,12 +102,6 @@ function showSlide(index) {
 
     document.getElementById("game-materials").textContent =
         game.materials || "";
-
-    // Display instructions as a numbered list
-    document.getElementById("game-instructions").innerHTML =
-        game.instructions
-            ? game.instructions.map(step => `<li>${step}</li>`).join("")
-            : "";
 
     // Update active indicator
     updateIndicators();
