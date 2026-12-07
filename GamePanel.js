@@ -5,17 +5,23 @@ const games = [
         image: "PT.png",
 
         description:
-            "Patintero is a traditional Filipino outdoor game where two teams compete against each other. One team guards the marked lines while the opposing team attempts to cross without getting tagged.",
+            "Guhit sa kalsada, pawis sa noo, at isang tanong: makakatawid ka ba nang hindi nahuhuli? The guards are in position, the runners are ready, and everyone's eyes are fixed on the finish line. Dodge, weave, and find the perfect opening before the taya catches you! One wrong step and you're tagged, but one clever move could make you the hero of your team. With every dash and close call, Patintero proves that a few chalk lines are all it takes to create endless excitement, teamwork, and memories worth running back to.",
     },
 
     {
         name: "Tumbang Preso",
-        image: "TP.png"
+        image: "TP.png",
+
+        description:
+            "Tsinelas, lata ng sardinas, at isang determinasyong umasinta ng pagbato! Pikit-matang tinatantsya kung saan tatama ang gomang tsinelas. The used can of sardines stands in the middle of the road, with slippers ready to fly. Aim carefully, because one wrong throw and you're out chasing your slipper while the taya guards the lata. Knock it down, run for your slipper, and make it back before getting tagged! From flying tsinelas to unexpected escapes, Tumbang Preso turns an ordinary street into a playground full of laughter, friendly competition, and unforgettable childhood memories.",
     },
 
     {
         name: "Chinese Garter",
-        image: "CG.png"
+        image: "CG.png",
+
+        description:
+            "Hanggang saan mo kaya 'yan? From ankle level to a height that makes everyone question their jumping skills, the garter never stops climbing! Two players hold the elastic band while the rest take turns leaping over it. Stretch, jump, and land without getting tangled! Just when you think you've mastered the level, someone raises the challenge even higher. A simple garter becomes a test of flexibility, balance, and determination. Chinese Garter reminds us that childhood victories don't always come with trophies; sometimes, they're just one successful jump and a whole lot of cheering from your friends.",
     },
 
     {
@@ -36,27 +42,44 @@ const games = [
 
     {
         name: "Luksong Baka",
-        image: "LB.png"
+        image: "LB.png",
+
+        description:
+            "Bilisan niyo tumalon! One player bends down, the others line up, and suddenly everyone's preparing for a flying leap. Take a running start, place your hands firmly, and jump over the baka without knocking them down! As the rounds progress, the challenge gets trickier, and the jumps become higher. Better stretch those legs because there's no backing out once it's your turn! Luksong-Baka turns an ordinary game of jumping into a hilarious test of courage and coordination, reminding us of the days when friends, laughter, and a little friendly competition were all we needed for a perfect afternoon.",
     },
 
     {
         name: "Luksong Tinik",
-        image: "LT.png"
+        image: "LT.png",
+
+        description:
+            "Taasan niyong tumalon! Two hands become four, four become six, and before you know it, there's a whole mountain of fingers standing in your way! The players form the tinik, slowly raising the obstacle with every round. Your mission? Leap over the growing pile without touching a single finger! Take your time, gather your courage, and make that jump count. What starts as a simple little hurdle soon becomes a challenge of balance, timing, and agility. Luksong-Tinik shows how Filipino children can turn even their own hands into a playground, creating moments of excitement and laughter that stay long after the game ends.",
     },
 
     {
         name: "Agawan Base",
-        image: "AB.png"
+        image: "AB.png",
+
+        description:
+            "Bantay sa base! Isang maling galaw, huli ka! Two teams stand on opposite sides, each protecting their territory while secretly planning the perfect attack. The mission? Reach the enemy's base and claim victory without getting caught! Watch your opponents, time your moves, and never leave your base unguarded. One player makes a daring escape while another races to defend the team's territory. It's a game of strategy, teamwork, and heart-pounding chases where everyone has a role to play. Agawan-Base brings out the competitive spirit in everyone, proving that the best victories are always worth fighting for!",
     },
 
     {
         name: "Piko",
-        image: "PK.png"
+        image: "PK.png",
+        description:
+            "Isang bato at isang paa na bawal umapak sa guhit! The numbered boxes are drawn, the pamato is ready, and the only way forward is through a series of careful hops. Toss your marker into the right square, balance on one foot, and make your way to the finish without losing your footing. Easy enough? Wait until you have to bend down and retrieve your pamato without stepping outside the lines! With every hop and little stumble, Piko transforms a simple pavement into a playground of balance, patience, and childhood fun.",
+
+        description:
+            "Isang bato at isang paa na bawal umapak sa guhit! The numbered boxes are drawn, the pamato is ready, and the only way forward is through a series of careful hops. Toss your marker into the right square, balance on one foot, and make your way to the finish without losing your footing. Easy enough? Wait until you have to bend down and retrieve your pamato without stepping outside the lines! With every hop and little stumble, Piko transforms a simple pavement into a playground of balance, patience, and childhood fun.",
     },
 
     {
         name: "Sungka",
-        image: "SK.png"
+        image: "SK.png",
+        
+        description:
+            "Pitong butas at labing-apat na bahay. Larong hindi lng puro kasayahan at takbuhan kundi isa ring labanan ng talino! The sigay are ready, the wooden board is set, and every move could change the game. Pick up your shells, distribute them one by one, and think ahead before your opponent gets the upper hand. Don't be fooled by its peaceful appearance; behind every little shell is a strategy waiting to unfold! No running or jumping required, just patience, clever moves, and a little competitive spirit. Sungka celebrates the beauty of traditional Filipino games, where a simple wooden board can bring generations together.",
     }
 
 ];
