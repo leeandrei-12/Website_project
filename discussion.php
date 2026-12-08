@@ -2,7 +2,10 @@
 <?php
 require_once "db.php";
 
-// POST - Add a comment
+/* =====================================
+   ADD COMMENT
+===================================== */
+
 if (isset($_POST["submit"])) {
     $username = trim($_POST["username"] ?? "");
     $comment = trim($_POST["comment"] ?? "");
@@ -11,15 +14,20 @@ if (isset($_POST["submit"])) {
         $stmt = $conn->prepare(
             "INSERT INTO comments (Username, Comment) VALUES (?, ?)"
         );
+
         $stmt->bind_param("ss", $username, $comment);
         $stmt->execute();
+        $stmt->close();
     }
 
     header("Location: discussion.php");
     exit();
 }
 
-// UPDATE - Edit a comment
+/* =====================================
+   UPDATE COMMENT
+===================================== */
+
 if (isset($_POST["update"])) {
     $id = (int)($_POST["id"] ?? 0);
     $username = trim($_POST["username"] ?? "");
@@ -29,47 +37,71 @@ if (isset($_POST["update"])) {
         $stmt = $conn->prepare(
             "UPDATE comments SET Username = ?, Comment = ? WHERE id = ?"
         );
+
         $stmt->bind_param("ssi", $username, $comment, $id);
         $stmt->execute();
+        $stmt->close();
     }
 
     header("Location: discussion.php");
     exit();
 }
 
-// DELETE - Delete a comment
+/* =====================================
+   DELETE COMMENT
+===================================== */
+
 if (isset($_POST["delete"])) {
     $id = (int)($_POST["id"] ?? 0);
 
     if ($id > 0) {
-        $stmt = $conn->prepare("DELETE FROM comments WHERE id = ?");
+        $stmt = $conn->prepare(
+            "DELETE FROM comments WHERE id = ?"
+        );
+
         $stmt->bind_param("i", $id);
         $stmt->execute();
+        $stmt->close();
     }
 
     header("Location: discussion.php");
     exit();
 }
 
-// FETCH COMMENT FOR EDITING
+/* =====================================
+   FETCH COMMENT FOR EDITING
+===================================== */
+
 $edit_row = null;
 
 if (isset($_GET["updateid"])) {
     $id = (int)$_GET["updateid"];
 
-    $stmt = $conn->prepare("SELECT * FROM comments WHERE id = ?");
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
+    if ($id > 0) {
+        $stmt = $conn->prepare(
+            "SELECT * FROM comments WHERE id = ?"
+        );
 
-    $edit_result = $stmt->get_result();
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
 
-    if ($edit_result->num_rows > 0) {
-        $edit_row = $edit_result->fetch_assoc();
+        $edit_result = $stmt->get_result();
+
+        if ($edit_result->num_rows > 0) {
+            $edit_row = $edit_result->fetch_assoc();
+        }
+
+        $stmt->close();
     }
 }
 
-// FETCH ALL COMMENTS
-$result = $conn->query("SELECT * FROM comments ORDER BY id DESC");
+/* =====================================
+   FETCH ALL COMMENTS
+===================================== */
+
+$result = $conn->query(
+    "SELECT * FROM comments ORDER BY id DESC"
+);
 
 if (!$result) {
     die("Database error: " . $conn->error);
@@ -78,6 +110,7 @@ if (!$result) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -91,7 +124,10 @@ if (!$result) {
 
     <!-- NAVIGATION BAR -->
     <nav class="navbar">
-        <a href="Homepage.html" class="brand">LARO NG LAHI</a>
+
+        <a href="Homepage.html" class="brand">
+            LARO NG LAHI
+        </a>
 
         <ul class="nav-links">
             <li><a href="Homepage.html">Home</a></li>
@@ -99,13 +135,16 @@ if (!$result) {
             <li><a href="GamePanel.php">Games</a></li>
             <li><a href="discussion.php">Discussion Board</a></li>
         </ul>
+
     </nav>
 
     <!-- HEADER -->
     <header class="board-header">
+
         <p class="eyebrow">Share • Connect • Remember</p>
 
         <h1>Discussion <span>Board</span></h1>
+
     </header>
 
     <!-- COMMENT FORM -->
@@ -139,13 +178,17 @@ if (!$result) {
                     required
                 ><?php echo htmlspecialchars($edit_row["Comment"]); ?></textarea>
 
-                <button type="submit" name="update" class="button-gold">
+                <button
+                    type="submit"
+                    name="update"
+                    class="button-gold"
+                >
                     Save Changes
                 </button>
 
-                <br><br>
-
-                <a href="discussion.php">Cancel Editing</a>
+                <a href="discussion.php" class="cancel-edit">
+                    Cancel Editing
+                </a>
 
             </form>
 
@@ -170,7 +213,11 @@ if (!$result) {
                     required
                 ></textarea>
 
-                <button type="submit" name="submit" class="button-gold">
+                <button
+                    type="submit"
+                    name="submit"
+                    class="button-gold"
+                >
                     Post Comment
                 </button>
 
@@ -188,41 +235,44 @@ if (!$result) {
 
             <h2 class="panel-title">Community Discussions</h2>
 
-            <div style="overflow-y: auto; flex: 1;">
+            <div class="comments-container">
 
                 <?php if ($result->num_rows > 0) { ?>
 
                     <?php while ($row = $result->fetch_assoc()) { ?>
 
-                        <article style="
-                            padding: 14px;
-                            margin-bottom: 14px;
-                            background: rgba(12, 7, 3, 0.7);
-                            border: 1px solid rgba(217, 155, 56, 0.25);
-                        ">
+                        <article class="comment-card">
 
-                            <h3 style="color: #d99b38; margin-bottom: 8px;">
+                            <h3 class="comment-username">
                                 <?php echo htmlspecialchars($row["Username"]); ?>
                             </h3>
 
-                            <p style="
-                                color: #e6dcc8;
-                                line-height: 1.6;
-                                overflow-wrap: anywhere;
-                            ">
+                            <p class="comment-text">
                                 <?php echo nl2br(htmlspecialchars($row["Comment"])); ?>
                             </p>
 
-                            <div style="margin-top: 12px; display: flex; gap: 12px;">
+                            <!-- ACTION ICONS -->
+                            <div class="comment-actions">
 
-                                <a href="?updateid=<?php echo (int)$row["id"]; ?>">
-                                    Edit
+                                <!-- EDIT ICON -->
+                                <a
+                                    href="discussion.php?updateid=<?php echo (int)$row["id"]; ?>"
+                                    class="icon-btn icon-edit"
+                                    title="Edit comment"
+                                    aria-label="Edit comment"
+                                >
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 20h9"></path>
+                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                                    </svg>
                                 </a>
 
-                                <form method="POST"
-                                    action="databaseforcomm.php"
+                                <!-- DELETE ICON -->
+                                <form
+                                    method="POST"
+                                    action="discussion.php"
                                     onsubmit="return confirm('Delete this comment?');"
-                                    style="margin: 0;">
+                                >
 
                                     <input
                                         type="hidden"
@@ -233,16 +283,16 @@ if (!$result) {
                                     <button
                                         type="submit"
                                         name="delete"
-                                        style="
-                                            background: none;
-                                            border: none;
-                                            color: #d99b38;
-                                            cursor: pointer;
-                                            font: inherit;
-                                            font-weight: 600;
-                                        "
+                                        class="icon-btn icon-delete"
+                                        title="Delete comment"
+                                        aria-label="Delete comment"
                                     >
-                                        Delete
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M3 6h18"></path>
+                                            <path d="M8 6V4h8v2"></path>
+                                            <path d="m19 6-1 14H6L5 6"></path>
+                                            <path d="M10 11v5M14 11v5"></path>
+                                        </svg>
                                     </button>
 
                                 </form>
@@ -255,7 +305,7 @@ if (!$result) {
 
                 <?php } else { ?>
 
-                    <p style="color: #9e8f75; text-align: center;">
+                    <p class="no-comments">
                         No comments yet. Be the first to share your thoughts!
                     </p>
 
