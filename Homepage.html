@@ -5,55 +5,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project LaNL | Laro ng Lahi</title>
+
     <link rel="stylesheet" href="HOMEPAGE.css">
+    <link rel="stylesheet" href="navbar.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
+    <!-- HOMEPAGE BACKGROUND -->
     <div class="background">
-        <!-- NAVIGATION BAR -->
-        <nav class="navbar">
-            <h2 class="logo">ᜎᜇᜓ ᜅ᜔ ᜎᜑᜒ</h2>
-            <div class="menu">
-                <ul>
-                    <li><a href="Homepage.html">HOME</a></li>
-                    <li><a href="menu.html">MENU</a></li>
-                    <li><a href="#about">ABOUT</a></li>
-                    <li><a href="GamePanel.html">GAMES</a></li>                    
-                </ul>
+
+                <!-- NAVIGATION BAR -->
+            <nav class="navbar">
+
+            <div class="logo">
+                ᜎᜇᜓ ᜅ᜔ ᜎᜑᜒ
             </div>
+
+            <ul class="nav-links">
+                <li><a href="Homepage.html">HOME</a></li>
+                <li><a href="about.html" class="active">ABOUT</a></li>
+                <li><a href="Mainmenu.html">MAIN MENU</a></li>
+                <li><a href="admin_dashboard.php">ADMIN</a></li>
+            </ul>
+
         </nav>
 
-
-        <!-- HOME SECTION -->
-        <section class="home">
+        <!-- HERO SECTION -->
+        <main class="home">
             <div class="home-content">
-                <h4>WELCOME TO PROJECT LANL</h4>
-                <h1>
-                   LARO NG LAHI
-                    <span>REVIVING THE NOSTALGIA.</span>
-                </h1>
-                <p>
-                    Rediscover the joy of traditional Filipino games through <i>Laro ng Lahi</i>. Explore their <i>history, rules</i>, and <i>mechanics</i> while reliving childhood memories, reconnecting with Filipino culture, and helping preserve these cherished traditions for future generations.
-                </p>
+
+            <div class="subtitle">CELEBRATING OUR FILIPINO HERITAGE</div>
+
+            <h1 class="colorful-title">
+                <span class="letter-red">L</span><span class="letter-yellow">A</span><span class="letter-green">R</span><span class="letter-blue">O</span>
+                <span class="letter-orange"> N</span><span class="letter-pink">G</span>
+                <span class="letter-purple"> L</span><span class="letter-green">A</span><span class="letter-red">H</span><span class="letter-yellow">I</span>
+            </h1>
+
+            <h2>Reviving the Nostalgia.</h2>
+
+            <p>
+                Rediscover the joy of traditional Filipino games through
+                <span>Laro ng Lahi.</span> Explore their history, rules, and mechanics
+                while reliving childhood memories and reconnecting with Filipino culture.
+            </p>
+
                 <div class="home-buttons">
-                    <a href="#games" class="btn primary">
-                        MAG-LAKBAY
-                    </a>
-                    <a href="#about" class="btn secondary">
-                        TUKLASIN
-                    </a>
-                </div>
+            <a href="menu.html" class="btn primary">MAG-LAKBAY</a>
+            <a href="about.html" class="btn secondary">TUKLASIN</a>
+                 </div>
+
+          
+
             </div>
-        </section>
+        </main>
+
+        <!-- DECORATIVE BOTTOM LABEL -->
+        <div class="bottom-label">
+        <p>© 2026 Project LaNL | All Rights Reserved.</p>
+            
+    
+
     </div>
-
-
-    <!-- FOOTER -->
-    <footer>
-        <p>PROJECT LANL | PRESERVING FILIPINO CULTURE</p>
-        <p>© 2026 Laro ng Lahi. All Rights Reserved.</p>
-    </footer>
-
 </body>
 </html>

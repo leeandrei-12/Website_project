@@ -1,236 +1,526 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* =====================================
+   COLOR PALETTE - FILIPINO CHILDHOOD
+===================================== */
+
+:root {
+    --dark-wood: #321508;
+    --mahogany: #54260D;
+    --wood: #783B17;
+    --burnt-amber: #A65D20;
+
+    --fiesta-red: #D95745;
+    --sunshine: #F4B942;
+    --grass-green: #719653;
+    --sky-blue: #65A6B5;
+    --tangerine: #E98743;
+    --berry: #A94F55;
+
+    --antique-gold: #C1843D;
+    --gold: #D9A85F;
+    --sand: #E8C68B;
+    --cream: #F5DFA8;
+    --white-cream: #FFF1D5;
+
+    --text-light: #FFF1D5;
+    --text-dark: #321508;
+}
+
+/* =====================================
+   GENERAL
+===================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Poppins', sans-serif;
+    background: var(--dark-wood);
+    color: var(--text-light);
 }
 
-/* BACKGROUND */
-
-.background {
-    width: 100%;
-    min-height: 100vh;
-
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.35),
-            rgba(0, 0, 0, 0.35)
-        ),
-        url("b3.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-
-/* NAVIGATION */
+/* =====================================
+   NAVIGATION BAR
+===================================== */
 
 .navbar {
     width: 100%;
-    padding: 5px 8%;
+    min-height: 72px;
+    padding: 0 8%;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 
-    border-bottom: 1px solid rgba(255,255,255,0.2);
+    background:
+        linear-gradient(
+            rgba(25, 10, 3, 0.55),
+            rgba(25, 10, 3, 0.55)
+        ),
+        url("banig.jpg");
+
+    background-size:contain;
+    background-position: center;
+
+    border-bottom: 0.5px solid var(--antique-gold);
+
+    position: relative;
+    z-index: 10;
 }
 
 .logo {
-    font-family: Arial, Helvetica, sans-serif, serif;
-    font-size: 30px;
-    color: #fffaa2;
-    letter-spacing: 0px;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--sunshine);
+    letter-spacing: 1.5px;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .menu ul {
     display: flex;
-    list-style: none;
-    gap: 35px;
-}
-
-.menu a {
-    text-decoration: none;
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-.menu a:hover {
-    color: #E5B65D;
-}
-
-
-/* HERO SECTION */
-
-.home {
-    min-height: 95vh;
-
-    display: flex;
     align-items: center;
-
-    padding: 40px 10%;
+    gap: 34px;
+    list-style: none;
 }
 
-.home-content {
-    max-width: 800px;
-    color: white;
-}
-
-.home-content h4 {
-    color: #f8f872;
-    font-size: 14px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
-
-.home-content h1 {
-    font-family: 'Cinzel', serif;
-    font-size: 80px;
-    line-height: 1;
-    margin-bottom: 10px;
-}
-
-.home-content h1 span {
-    color: #f0de65;
-    font-size: 70px;
-    line-height: 0.5px;
-}
-
-.home-content p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #E8DED0;
-    max-width: 580px;
-    margin-bottom: 35px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-
-    .home-content {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .home-title h1 {
-        font-size: clamp(48px, 10vw, 80px);
-    }
-
-    .home-subtitle h2 {
-        font-size: clamp(25px, 5vw, 42px);
-    }
-}
-
-
-
-/* BUTTONS */
-
-.hero-buttons {
-    display: flex;
-    justify-content: fle;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    padding: 14px 25px;
-    text-decoration: none;
+.menu ul li a {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1px;
-    transition: 0.3s;
+    text-decoration: none;
+    color: var(--cream);
+    padding-bottom: 7px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
 }
 
-.primary {
-    background: #f0de65;
-    color: rgb(71, 40, 1);
+.menu ul li a:hover,
+.menu ul li a.active {
+    color: var(--sunshine);
+    border-bottom-color: var(--fiesta-red);
 }
 
-.primary:hover {
-    background: #D6A34F;
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.background {
+    width: 100%;
+    min-height: calc(100vh - 112px);
 }
 
-.secondary {
-    border: 1px solid #f0de65;
-    color: rgb(255, 255, 255);
+.home {
+    min-height: calc(100vh - 112px);
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 90px 10%;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-image: url("bgmhome.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
 }
 
-.secondary:hover {
-    background: #D6A34F;
-    color: #21150D;
+/* DARK OVERLAY */
+
+.home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 13, 0, 0.526);
+    z-index: -1;
 }
 
+/* =====================================
+   HOME CONTENT
+===================================== */
 
-/* ABOUT SECTION */
-
-.about {
-    padding: 100px 10%;
+.home-content {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
     text-align: center;
-    background: #F3E9D8;
-    color: #382719;
 }
 
-.about-content {
-    max-width: 750px;
-    margin: auto;
+/* SMALL INTRO */
+
+.home-content .subtitle {
+    color: #65DCC5;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
-.about h2 {
+/* =====================================
+   COLORFUL MAIN TITLE
+===================================== */
+
+.colorful-title {
+    width: 100%;
+    max-width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(140px, 5.5vw, 82px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 5px auto 18px;
+    overflow-wrap: break-word;
+    text-shadow:
+        2px 3px 0 rgba(0, 0, 0, 0.4),
+        0 5px 10px rgba(0, 0, 0, 0.35);
+}
+
+.colorful-title span {
+    display: inline-block;
+}
+
+.colorful-title .letter-red {
+    color: #FF5B52;
+}
+
+.colorful-title .letter-yellow {
+    color: #FFD83D;
+}
+
+.colorful-title .letter-green {
+    color: #65D84B;
+}
+
+.colorful-title .letter-blue {
+    color: #36C5E8;
+}
+
+.colorful-title .letter-orange {
+    color: #FF9638;
+}
+
+.colorful-title .letter-pink {
+    color: #F05BCB;
+}
+
+.colorful-title .letter-purple {
+    color: #A879F5;
+}
+
+/* =====================================
+   SECONDARY HEADING
+===================================== */
+
+.home-content h2 {
     font-family: 'Cinzel', serif;
-    font-size: 30px;
-    margin-bottom: 20px;
+    font-size: clamp(50px, 2.3vw, 30px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #FFD83D;
+    margin: 1px 0;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.65);
 }
 
-.about p {
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+.home-content p {
+    width: 100%;
+    max-width: 650px;
+    margin: 18px auto 0;
+    color: #FFF4DC;
+    font-size: 16px;
     line-height: 1.9;
-    color: #6D5943;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
-/* FOOTER */
+.home-content p span {
+    color: #FFD65A;
+    font-weight: 700;
+}
 
-footer {
-    background: #21150D;
-    color: #D8C6AB;
+/* =====================================
+   BUTTONS
+===================================== */
+
+.home-buttons {
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 35px auto 0;
     text-align: center;
-    padding: 25px;
-    font-size: 11px;
-    line-height: 2;
 }
 
+.home-buttons .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
 
-/* RESPONSIVE */
+    min-width: 100px;
+    padding: 10px 20px;
+
+    border: 2px solid transparent;
+    border-radius: 5px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Red button: MAG-LAKBAY */
+
+.home-buttons .btn.primary {
+    background: var(--fiesta-red);
+    color: var(--white-cream);
+    border-color: var(--fiesta-red);
+}
+
+/* Green button: TUKLASIN */
+
+.home-buttons .btn.secondary {
+    background: var(--grass-green);
+    color: var(--white-cream);
+    border-color: var(--grass-green);
+}
+
+.home-buttons .btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================
+   BOTTOM TAGLINE
+===================================== */
+
+.bottom-label {
+    width: 100%;
+    margin: 0;
+    padding: 17px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    background:
+        linear-gradient(
+            rgba(25, 10, 3, 0.916),
+            rgba(25, 10, 3, 0.55)
+        ),
+        url("banig.jpg");
+
+    background-size:contain;
+    background-position: center;
+
+    color: #FFD65A;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 2px;
+
+}
+
+.bottom-label .separator {
+    color: var(--fiesta-red);
+    font-size: 16px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    width: 100%;
+    padding: 18px 20px;
+    background: #241006;
+    border-top: 1px solid rgba(193, 132, 61, 0.35);
+    text-align: center;
+}
+
+.footer p {
+    color: #D9A85F;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 768px) {
-
     .navbar {
-        flex-direction: column;
-        gap: 20px;
+        min-height: 66px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 21px;
     }
 
     .menu ul {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
+        gap: 16px;
     }
 
-    .hero {
-        padding: 60px 7%;
+    .menu ul li a {
+        font-size: 10px;
+        letter-spacing: 0.8px;
     }
 
-    .hero-content h1 {
-        font-size: 36px;
+    .home {
+        padding: 70px 7%;
     }
 
+    .home-content .subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    .colorful-title {
+        font-size: clamp(42px, 8vw, 62px);
+        line-height: 1.2;
+        margin: 12px auto 18px;
+    }
+
+    .home-content h2 {
+        font-size: 25px;
+        margin: 16px 0;
+    }
+
+    .home-content p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .home-buttons {
+        gap: 14px;
+        margin-top: 28px;
+    }
+
+    .home-buttons .btn {
+        min-width: 150px;
+        padding: 13px 20px;
+        font-size: 11px;
+    }
+
+    .bottom-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+    .navbar {
+        min-height: 60px;
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    .menu ul {
+        gap: 9px;
+    }
+
+    .menu ul li a {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .home {
+        padding: 50px 5%;
+        border-width: 2px;
+    }
+
+    .home-content .subtitle {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        margin-bottom: 14px;
+    }
+
+    .colorful-title {
+        font-size: clamp(34px, 9vw, 42px);
+        line-height: 1.2;
+        letter-spacing: 0;
+        margin-bottom: 14px;
+    }
+
+    .home-content h2 {
+        font-size: 20px;
+        margin: 14px 0;
+    }
+
+    .home-content p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .home-buttons {
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .home-buttons .btn {
+        min-width: 130px;
+        padding: 12px 15px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .bottom-label {
+        gap: 6px;
+        padding: 13px 10px;
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+
+    .bottom-label .separator {
+        font-size: 12px;
+    }
+
+    .footer {
+        padding: 14px 10px;
+    }
+
+    .footer p {
+        font-size: 10px;
+    }
 }

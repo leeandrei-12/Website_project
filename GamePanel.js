@@ -1,219 +1,101 @@
 
-/* =====================================
-   DATABASE GAMES
-===================================== */
-
-// Games are retrieved from MySQL through PHP
-// The variable "games" is declared in GamePanel.php
-
-
-/* =====================================
-   CURRENT SLIDE
-===================================== */
-
 let currentSlide = 0;
 
-
-/* =====================================
-   DISPLAY GAME INFORMATION
-===================================== */
-
+// DISPLAY SELECTED GAME
 function showSlide(index) {
 
-    if (!games || games.length === 0) {
-        document.getElementById("game-title").textContent =
-            "No Games Available";
+    const title = document.getElementById("game-title");
+    const description = document.getElementById("game-description");
+    const image = document.getElementById("game-image");
+    const indicators = document.getElementById("indicators");
 
-        document.getElementById("game-name").textContent =
-            "No games have been added yet.";
-
-        document.getElementById("game-image").style.display = "none";
-
+    if (!Array.isArray(games) || games.length === 0) {
+        title.textContent = "No Games Available";
+        description.textContent = "No games have been added yet.";
+        image.style.display = "none";
+        indicators.innerHTML = "";
         return;
     }
 
-    // Loop carousel
     currentSlide = (index + games.length) % games.length;
 
     const game = games[currentSlide];
 
-    // Update game title
-    document.getElementById("game-title").textContent =
-        game.game_name;
+    // DATABASE VALUES
+    title.textContent = game.game_name || "Untitled Game";
+    description.textContent = game.description || "No description available.";
 
-    // Update game image
-    const gameImage = document.getElementById("game-image");
-
-    gameImage.style.display = "block";
-    gameImage.src = game.image;
-    gameImage.alt = game.game_name;
-
-    // Update game information
-    document.getElementById("game-name").textContent =
-        game.game_name;
-
-    document.getElementById("game-description").textContent =
-        game.description || "No description available.";
-
-    document.getElementById("game-players").textContent =
-        game.players || "Not specified.";
-
-    document.getElementById("game-materials").textContent =
-        game.equipment || "Not specified.";
-
-    document.getElementById("game-mechanics").textContent =
-        game.mechanics || "Not specified.";
-
-
-    // DISPLAY INSTRUCTIONS
-    const instructionList =
-        document.getElementById("game-instructions");
-
-    instructionList.innerHTML = "";
-
-    if (game.instructions) {
-
-        // Separate instructions by line
-        const steps = game.instructions
-            .split(/\r?\n/)
-            .filter(step => step.trim() !== "");
-
-        steps.forEach(step => {
-
-            const li = document.createElement("li");
-
-            li.textContent = step.trim();
-
-            instructionList.appendChild(li);
-
-        });
-
+    // DATABASE IMAGE PATH
+    if (game.image && game.image.trim() !== "") {
+        image.src = game.image;
+        image.alt = game.game_name || "Game Image";
+        image.style.display = "block";
+    } else {
+        image.style.display = "none";
+        console.error("Missing image path:", game);
     }
 
+    image.onerror = function () {
+        console.error("Image could not be loaded:", game.image);
+    };
 
-    // Update indicators
     updateIndicators();
-
 }
 
-
-/* =====================================
-   NEXT SLIDE
-===================================== */
-
+// NEXT GAME
 function nextSlide() {
-
-    if (games.length === 0) return;
-
-    currentSlide++;
-
-    if (currentSlide >= games.length) {
-        currentSlide = 0;
-    }
-
-    showSlide(currentSlide);
-
+    showSlide(currentSlide + 1);
 }
 
-
-/* =====================================
-   PREVIOUS SLIDE
-===================================== */
-
+// PREVIOUS GAME
 function previousSlide() {
-
-    if (games.length === 0) return;
-
-    currentSlide--;
-
-    if (currentSlide < 0) {
-        currentSlide = games.length - 1;
-    }
-
-    showSlide(currentSlide);
-
+    showSlide(currentSlide - 1);
 }
 
-
-/* =====================================
-   CREATE SLIDE INDICATORS
-===================================== */
-
+// CREATE INDICATORS
 function createIndicators() {
 
-    const indicatorContainer =
-        document.getElementById("indicators");
-
-    indicatorContainer.innerHTML = "";
+    const indicators = document.getElementById("indicators");
+    indicators.innerHTML = "";
 
     games.forEach((game, index) => {
 
-        const button = document.createElement("button");
+        const dot = document.createElement("button");
+        dot.type = "button";
 
-        button.type = "button";
-
-        button.setAttribute(
-            "aria-label",
-            "Go to " + game.game_name
-        );
-
-        button.addEventListener("click", function() {
-
+        dot.addEventListener("click", function () {
             showSlide(index);
-
         });
 
-        indicatorContainer.appendChild(button);
-
+        indicators.appendChild(dot);
     });
-
-    updateIndicators();
-
 }
 
-
-/* =====================================
-   UPDATE ACTIVE INDICATOR
-===================================== */
-
+// UPDATE INDICATORS
 function updateIndicators() {
 
-    const indicators =
-        document.querySelectorAll(".indicators button");
+    const dots = document.querySelectorAll("#indicators button");
 
-    indicators.forEach((indicator, index) => {
-
-        if (index === currentSlide) {
-
-            indicator.classList.add("active");
-
-        } else {
-
-            indicator.classList.remove("active");
-
-        }
-
+    dots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentSlide);
     });
-
 }
 
+// OPEN GAME MECHANICS
+function goToMechanics() {
 
-/* =====================================
-   INITIALIZE CAROUSEL
-===================================== */
+    const selectedGame = games[currentSlide];
 
-if (games && games.length > 0) {
+    if (!selectedGame || !selectedGame.id) {
+        alert("Unable to find the selected game.");
+        return;
+    }
 
-    createIndicators();
-
-    showSlide(0);
-
-} else {
-
-    document.getElementById("game-title").textContent =
-        "Explore Filipino Traditional Games";
-
-    document.getElementById("game-name").textContent =
-        "No games available yet.";
-
+    window.location.href =
+        "GameMechanics.php?id=" +
+        encodeURIComponent(selectedGame.id);
 }
+
+// INITIALIZE CAROUSEL
+createIndicators();
+showSlide(0);

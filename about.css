@@ -1,0 +1,754 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* =============================================
+   PROJECT LANL - ABOUT PAGE
+   THEME: FILIPINO FIESTA / NOSTALGIC CHILDHOOD
+============================================= */
+
+/* =============================================
+   1. COLOR PALETTE
+============================================= */
+
+:root {
+    /* WOOD AND EARTH COLORS */
+    --dark-wood: #321508;
+    --mahogany: #54260D;
+    --wood: #783B17;
+    --burnt-amber: #A65D20;
+    --warm-brown: #98633D;
+    --light-brown: #B98253;
+
+    /* FIESTA COLORS */
+    --fiesta-red: #E65C4F;
+    --sunshine: #FFD166;
+    --grass-green: #8DBB62;
+    --sky-blue: #66C4D4;
+    --tangerine: #F39A4A;
+    --berry: #D66A91;
+    --purple: #A78BCA;
+
+    /* TEXT AND ACCENT COLORS */
+    --antique-gold: #D9A441;
+    --gold: #E8B85F;
+    --sand: #E8C68B;
+    --cream: #FFF5DC;
+    --white: #FFFFFF;
+}
+
+/* =============================================
+   2. GENERAL RESET
+============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--cream);
+
+    /* MAIN BACKGROUND IMAGE WITH SOFT DARK OVERLAY */
+    background-color: rgba(54, 36, 21, 0.861);
+    background-image:
+        linear-gradient(
+            rgba(55, 34, 19, 0.35),
+            rgba(55, 34, 19, 0.35)
+        ),
+        url("Patriots.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+/* =============================================
+   3. NAVIGATION BAR
+============================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 90px;
+    padding: 18px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* BANIG BACKGROUND WITH DARK WOOD OVERLAY */
+    background:
+        linear-gradient(
+            rgba(25, 10, 3, 0.82),
+            rgba(25, 10, 3, 0.62)
+        ),
+        url("banig.jpg");
+
+    background-size: contain;
+    background-position: center;
+
+    border-bottom: 2px solid var(--antique-gold);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* WEBSITE LOGO */
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--sunshine);
+    text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* NAVIGATION LINKS CONTAINER */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    list-style: none;
+}
+
+/* GENERAL NAVIGATION LINK STYLE */
+
+.nav-links a {
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: var(--cream);
+    transition: 0.3s ease;
+}
+
+/* INDIVIDUAL FIESTA COLORS */
+
+.nav-links li:nth-child(1) a {
+    color: var(--fiesta-red);
+}
+
+.nav-links li:nth-child(2) a {
+    color: var(--sunshine);
+}
+
+.nav-links li:nth-child(3) a {
+    color: var(--grass-green);
+}
+
+.nav-links li:nth-child(4) a {
+    color: var(--sky-blue);
+}
+
+/* NAVIGATION HOVER AND ACTIVE EFFECT */
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--white);
+    text-shadow: 0 0 10px var(--sunshine);
+}
+
+/* =============================================
+   4. ABOUT SECTION
+============================================= */
+
+.about-section {
+    width: 100%;
+    padding: 100px 8%;
+
+    /* WARM, SEMI-TRANSPARENT BROWN BACKGROUND */
+    background: rgba(88, 58, 35, 0.82)
+}
+/* ABOUT CONTENT LAYOUT */
+
+.about-container {
+    max-width: 1250px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+}
+
+/* ABOUT IMAGE CONTAINER */
+
+.about-image {
+    flex: 1;
+    min-width: 0;
+    max-width: 520px;
+    position: relative;
+}
+
+/* ABOUT IMAGE DESIGN */
+
+.about-image img {
+    display: block;
+    width: 100%;
+    height: 430px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 5px solid var(--sand);
+    border-radius: 15px;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+
+    transition: transform 0.4s ease;
+}
+
+/* IMAGE HOVER EFFECT */
+
+.about-image img:hover {
+    transform: scale(1.025);
+}
+
+/* ABOUT TEXT CONTAINER */
+
+.about-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* SMALL SECTION LABEL */
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: var(--sunshine);
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* MAIN SECTION HEADINGS */
+
+.about-text h2,
+.offer-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    color: var(--cream);
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* HIGHLIGHTED LANL TEXT */
+
+.about-text h2 span {
+    color: var(--sunshine);
+}
+
+/* GOLD DECORATIVE LINE */
+
+.gold-line {
+    width: 85px;
+    height: 5px;
+    margin: 20px 0 25px;
+
+    background: var(--sunshine);
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* ABOUT DESCRIPTION */
+
+.about-text p {
+    margin-bottom: 18px;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.9;
+
+    color: var(--cream);
+    text-align: justify;
+
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* =============================================
+   5. MISSION AND VISION SECTION
+============================================= */
+
+.mission-vision {
+    width: 100%;
+    padding: 70px 8%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+/* MISSION AND VISION CARDS */
+
+.mv-card {
+    padding: 45px 40px;
+
+    /* MATCHING WARM WOOD COLOR */
+    background: linear-gradient(
+        145deg,
+        rgba(153, 99, 53, 0.96),
+        rgba(112, 69, 38, 0.97)
+    );
+
+    border: 2px solid rgba(232, 184, 95, 0.75);
+    border-radius: 15px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* CARD HOVER EFFECT */
+
+.mv-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* MISSION AND VISION HEADINGS */
+
+.mv-card h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: var(--sunshine);
+    text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* DECORATIVE LINE INSIDE CARDS */
+
+.mv-card .gold-line {
+    margin: 18px 0 22px;
+}
+
+/* MISSION AND VISION DESCRIPTION */
+
+.mv-card p {
+    font-size: 15px;
+    line-height: 1.9;
+    font-weight: 400;
+
+    color: var(--cream);
+    text-align: justify;
+}
+
+/* =============================================
+   6. WHAT WE OFFER SECTION
+============================================= */
+
+.offer-section {
+    width: 100%;
+    padding: 90px 8%;
+
+    /* DARKER BROWN TO SEPARATE THIS SECTION */
+    background: rgba(88, 58, 35, 0.82);
+}
+
+
+/* OFFER SECTION LABEL */
+
+.offer-section .section-label {
+    margin-bottom: 12px;
+}
+
+/* OFFER SECTION HEADING */
+
+.offer-section h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--cream);
+}
+
+/* CENTERED GOLD DECORATIVE LINE */
+
+.offer-section .gold-line {
+    margin: 20px auto 45px;
+}
+
+/* OFFER CARDS GRID */
+
+.offer-container {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* =============================================
+   7. OFFER CARDS
+============================================= */
+
+.offer-card {
+    min-height: 250px;
+    padding: 35px 23px;
+
+    /* WARM WOOD CARD BACKGROUND */
+    background: linear-gradient(
+        145deg,
+        rgba(153, 99, 53, 0.96),
+        rgba(112, 69, 38, 0.97)
+    );
+
+    border: 2px solid rgba(232, 184, 95, 0.7);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* OFFER CARD HOVER EFFECT */
+
+.offer-card:hover {
+    transform: translateY(-8px);
+
+    background: linear-gradient(
+        145deg,
+        rgba(166, 104, 55, 0.98),
+        rgba(125, 75, 39, 0.98)
+    );
+}
+
+/* =============================================
+   8. OFFER ICONS
+============================================= */
+
+.offer-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+
+    /* WARM GOLD-BROWN ICON BACKGROUND */
+    background: rgba(255, 209, 102, 0.18);
+
+    border: 2px solid var(--sunshine);
+    border-radius: 50%;
+}
+
+/* INDIVIDUAL ICON COLORS */
+
+.offer-card:nth-child(1) .offer-icon {
+    color: var(--fiesta-red);
+}
+
+.offer-card:nth-child(2) .offer-icon {
+    color: var(--grass-green);
+}
+
+.offer-card:nth-child(3) .offer-icon {
+    color: var(--sky-blue);
+}
+
+.offer-card:nth-child(4) .offer-icon {
+    color: var(--tangerine);
+}
+
+/* =============================================
+   9. OFFER CARD TEXT
+============================================= */
+
+/* OFFER CARD TITLES */
+
+.offer-card h3 {
+    margin-bottom: 15px;
+
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 800;
+
+    color: var(--sunshine);
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* OFFER CARD DESCRIPTIONS */
+
+.offer-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    font-weight: 400;
+
+    color: var(--cream);
+}
+
+/* =============================================
+   10. FOOTER
+============================================= */
+
+footer {
+    width: 100%;
+    padding: 25px 5%;
+
+    /* DARK WOOD FOOTER */
+    background: rgba(50, 21, 8, 0.95);
+
+    border-top: 2px solid rgba(232, 184, 95, 0.65);
+
+    text-align: center;
+}
+
+/* FOOTER TEXT */
+
+footer p {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    color: var(--sand);
+}
+
+/* =============================================
+   11. RESPONSIVE DESIGN - TABLETS
+============================================= */
+
+@media screen and (max-width: 1024px) {
+
+    /* NAVIGATION */
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    /* ABOUT SECTION */
+
+    .about-section {
+        padding: 75px 6%;
+    }
+
+    .about-container {
+        gap: 40px;
+    }
+
+    .about-image img {
+        height: 380px;
+    }
+
+    /* MISSION AND VISION */
+
+    .mission-vision {
+        padding: 60px 6%;
+    }
+
+    /* OFFER SECTION */
+
+    .offer-section {
+        padding: 75px 6%;
+    }
+
+    .offer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =============================================
+   12. RESPONSIVE DESIGN - SMALL TABLETS
+============================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* NAVIGATION */
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px 22px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    /* ABOUT SECTION */
+
+    .about-section {
+        padding: 55px 7%;
+    }
+
+    .about-container {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .about-image {
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .about-text {
+        width: 100%;
+    }
+
+    .about-text h2 {
+        font-size: 36px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    /* MISSION AND VISION */
+
+    .mission-vision {
+        grid-template-columns: 1fr;
+        padding: 45px 7%;
+    }
+
+    .mv-card {
+        padding: 35px 30px;
+    }
+
+    /* OFFER SECTION */
+
+    .offer-section {
+        padding: 60px 7%;
+    }
+
+    .offer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+}
+
+/* =============================================
+   13. RESPONSIVE DESIGN - MOBILE PHONES
+============================================= */
+
+@media screen and (max-width: 480px) {
+
+    /* NAVIGATION */
+
+    .navbar {
+        padding: 18px 4%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 12px 16px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    /* ABOUT SECTION */
+
+    .about-section {
+        padding: 45px 6%;
+    }
+
+    .about-image img {
+        height: 260px;
+    }
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+
+    .section-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .about-text p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* MISSION AND VISION */
+
+    .mission-vision {
+        padding: 35px 6%;
+        gap: 20px;
+    }
+
+    .mv-card {
+        padding: 30px 23px;
+    }
+
+    .mv-card h2 {
+        font-size: 25px;
+    }
+
+    .mv-card p {
+        font-size: 13px;
+    }
+
+    /* OFFER SECTION */
+
+    .offer-section {
+        padding: 50px 6%;
+    }
+
+    .offer-section h2 {
+        font-size: 29px;
+    }
+
+    .offer-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .offer-card {
+        min-height: auto;
+        padding: 30px 23px;
+    }
+
+    /* FOOTER */
+
+    footer p {
+        font-size: 11px;
+    }
+}
