@@ -1,6 +1,7 @@
 
 <?php
 require_once "db.php";
+require "admin_config.php";
 
 /* =====================================
    RETRIEVE GAMES FROM DATABASE
@@ -54,7 +55,7 @@ if ($gamesJSON === false) {
             <li><a href="Homepage.html">HOME</a></li>
             <li><a href="about.html">ABOUT</a></li>
             <li><a href="Mainmenu.html">MAIN MENU</a></li>
-            <li><a href="admin_dashboard.php">ADMIN</a></li>
+            <li><a href="admin_login.php">ADMIN</a></li>
         </ul>
 
     </nav>

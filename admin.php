@@ -1,248 +1,604 @@
 
 <?php
+require "admin_auth.php";
 require "db.php";
 
-$message = "";
+/* =====================================
+   HELPER FUNCTIONS
+===================================== */
 
-/* ADD OR UPDATE GAME */
-if ($_SERVER["REQUEST_METHOD"] === "POST" &&
-    isset($_POST["save_game"])) {
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
+}
 
-    $id = (int)($_POST["id"] ?? 0);
+// Upload game image
+function uploadGameImage(&$error) {
 
-    $game_name = trim($_POST["game_name"] ?? "");
-    $description = trim($_POST["description"] ?? "");
-    $players = trim($_POST["players"] ?? "");
-    $equipment = trim($_POST["equipment"] ?? "");
-    $mechanics = trim($_POST["mechanics"] ?? "");
-    $instructions = trim($_POST["instructions"] ?? "");
-    $image = trim($_POST["image"] ?? "");
+    if (
+        !isset($_FILES["image"]) ||
+        $_FILES["image"]["error"] === UPLOAD_ERR_NO_FILE
+    ) {
+        return null;
+    }
 
-    if ($game_name === "") {
-        $message = "Game name is required.";
-    } else {
+    if ($_FILES["image"]["error"] !== UPLOAD_ERR_OK) {
+        $error = "Image upload failed.";
+        return null;
+    }
 
-        if ($id > 0) {
+    if ($_FILES["image"]["size"] > 5 * 1024 * 1024) {
+        $error = "Image must not exceed 5MB.";
+        return null;
+    }
 
-            $stmt = $conn->prepare(
-                "UPDATE games
-                 SET game_name = ?,
-                     description = ?,
-                     players = ?,
-                     equipment = ?,
-                     mechanics = ?,
-                     instructions = ?,
-                     image = ?
-                 WHERE id = ?"
-            );
+    $imageInfo = getimagesize($_FILES["image"]["tmp_name"]);
 
-            $stmt->bind_param(
-                "sssssssi",
-                $game_name,
-                $description,
-                $players,
-                $equipment,
-                $mechanics,
-                $instructions,
-                $image,
-                $id
-            );
+    $allowedTypes = [
+        "image/jpeg" => "jpg",
+        "image/png" => "png",
+        "image/gif" => "gif",
+        "image/webp" => "webp"
+    ];
 
-            $stmt->execute();
-            $stmt->close();
+    $mime = $imageInfo["mime"] ?? "";
 
-            header("Location: admin.php?success=updated");
-            exit;
+    if (!$imageInfo || !isset($allowedTypes[$mime])) {
+        $error = "Please upload a valid JPG, PNG, GIF, or WEBP image.";
+        return null;
+    }
+
+    $uploadDirectory = __DIR__ . "/uploads/";
+
+    if (!is_dir($uploadDirectory)) {
+        if (!mkdir($uploadDirectory, 0755, true)) {
+            $error = "Unable to create the uploads folder.";
+            return null;
+        }
+    }
+
+    $filename = "game_" .
+        bin2hex(random_bytes(8)) . "." . $allowedTypes[$mime];
+
+    $destination = $uploadDirectory . $filename;
+
+    if (!move_uploaded_file($_FILES["image"]["tmp_name"], $destination)) {
+        $error = "Unable to save the uploaded image.";
+        return null;
+    }
+
+    return "uploads/" . $filename;
+}
+
+// Safely remove an uploaded image
+function removeGameImage($image) {
+
+    if (
+        empty($image) ||
+        strpos($image, "uploads/") !== 0 ||
+        basename($image) !== substr($image, strlen("uploads/"))
+    ) {
+        return;
+    }
+
+    $path = __DIR__ . "/" . $image;
+
+    if (is_file($path)) {
+        unlink($path);
+    }
+}
+
+/* =====================================
+   INITIALIZE MESSAGES
+===================================== */
+
+$success = "";
+$error = "";
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (isset($_SESSION["admin_success"])) {
+    $success = $_SESSION["admin_success"];
+    unset($_SESSION["admin_success"]);
+}
+
+/* =====================================
+   HANDLE FORM SUBMISSIONS
+===================================== */
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $action = $_POST["action"] ?? "";
+
+    // =================================
+    // ADD NEW GAME
+    // =================================
+
+    if ($action === "add_game") {
+
+        $game_name = trim($_POST["game_name"] ?? "");
+        $description = trim($_POST["description"] ?? "");
+        $players = trim($_POST["players"] ?? "");
+        $equipment = trim($_POST["equipment"] ?? "");
+        $mechanics = trim($_POST["mechanics"] ?? "");
+        $instructions = trim($_POST["instructions"] ?? "");
+
+        if ($game_name === "" || $description === "") {
+
+            $error = "Game name and description are required.";
 
         } else {
 
-            $stmt = $conn->prepare(
-                "INSERT INTO games
-                (game_name, description, players,
-                 equipment, mechanics, instructions, image)
-                VALUES (?, ?, ?, ?, ?, ?, ?)"
+            $image = uploadGameImage($error);
+
+            if ($error === "") {
+
+                $stmt = $conn->prepare(
+                    "INSERT INTO games
+                    (game_name, description, players, equipment,
+                    mechanics, instructions, image)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)"
+                );
+
+                if (!$stmt) {
+
+                    $error = "Database error: " . $conn->error;
+
+                } else {
+
+                    $stmt->bind_param(
+                        "sssssss",
+                        $game_name,
+                        $description,
+                        $players,
+                        $equipment,
+                        $mechanics,
+                        $instructions,
+                        $image
+                    );
+
+                    if ($stmt->execute()) {
+
+                        $_SESSION["admin_success"] =
+                            "Game added successfully!";
+
+                        $stmt->close();
+
+                        header("Location: admin.php");
+                        exit;
+
+                    } else {
+
+                        $error = "Unable to add game: " . $stmt->error;
+
+                    }
+
+                    $stmt->close();
+                }
+
+                // Remove uploaded image if database insertion fails
+                if ($error !== "" && $image !== null) {
+                    removeGameImage($image);
+                }
+            }
+        }
+    }
+
+    // =================================
+    // UPDATE EXISTING GAME
+    // =================================
+
+    elseif ($action === "update_game") {
+
+        $id = filter_var(
+            $_POST["game_id"] ?? "",
+            FILTER_VALIDATE_INT
+        );
+
+        $game_name = trim($_POST["game_name"] ?? "");
+        $description = trim($_POST["description"] ?? "");
+        $players = trim($_POST["players"] ?? "");
+        $equipment = trim($_POST["equipment"] ?? "");
+        $mechanics = trim($_POST["mechanics"] ?? "");
+        $instructions = trim($_POST["instructions"] ?? "");
+
+        if (!$id || $game_name === "" || $description === "") {
+
+            $error = "Please provide valid game information.";
+
+        } else {
+
+            // Get existing game
+            $find = $conn->prepare(
+                "SELECT image FROM games WHERE id = ?"
             );
 
-            $stmt->bind_param(
-                "sssssss",
-                $game_name,
-                $description,
-                $players,
-                $equipment,
-                $mechanics,
-                $instructions,
-                $image
+            $find->bind_param("i", $id);
+            $find->execute();
+
+            $existingGame = $find->get_result()->fetch_assoc();
+            $find->close();
+
+            if (!$existingGame) {
+
+                $error = "Game not found.";
+
+            } else {
+
+                $oldImage = $existingGame["image"];
+                $newImage = uploadGameImage($error);
+
+                // Keep the previous image if no new image is uploaded
+                $image = $newImage ?? $oldImage;
+
+                if ($error === "") {
+
+                    $stmt = $conn->prepare(
+                        "UPDATE games SET
+                            game_name = ?,
+                            description = ?,
+                            players = ?,
+                            equipment = ?,
+                            mechanics = ?,
+                            instructions = ?,
+                            image = ?
+                        WHERE id = ?"
+                    );
+
+                    if (!$stmt) {
+
+                        $error = "Database error: " . $conn->error;
+
+                    } else {
+
+                        $stmt->bind_param(
+                            "sssssssi",
+                            $game_name,
+                            $description,
+                            $players,
+                            $equipment,
+                            $mechanics,
+                            $instructions,
+                            $image,
+                            $id
+                        );
+
+                        if ($stmt->execute()) {
+
+                            $stmt->close();
+
+                            // Delete old image only after successful update
+                            if (
+                                $newImage !== null &&
+                                $oldImage !== $newImage
+                            ) {
+                                removeGameImage($oldImage);
+                            }
+
+                            $_SESSION["admin_success"] =
+                                "Game updated successfully!";
+
+                            header("Location: admin.php");
+                            exit;
+
+                        } else {
+
+                            $error = "Unable to update game: " .
+                                $stmt->error;
+
+                        }
+
+                        $stmt->close();
+                    }
+
+                    if ($error !== "" && $newImage !== null) {
+                        removeGameImage($newImage);
+                    }
+                }
+            }
+        }
+    }
+
+    // =================================
+    // DELETE GAME
+    // =================================
+
+    elseif ($action === "delete_game") {
+
+        $id = filter_var(
+            $_POST["game_id"] ?? "",
+            FILTER_VALIDATE_INT
+        );
+
+        if (!$id) {
+
+            $error = "Invalid game ID.";
+
+        } else {
+
+            // Retrieve image before deleting database record
+            $find = $conn->prepare(
+                "SELECT image FROM games WHERE id = ?"
             );
 
-            $stmt->execute();
-            $stmt->close();
+            $find->bind_param("i", $id);
+            $find->execute();
 
-            header("Location: admin.php?success=added");
-            exit;
+            $game = $find->get_result()->fetch_assoc();
+            $find->close();
+
+            if (!$game) {
+
+                $error = "Game not found.";
+
+            } else {
+
+                $stmt = $conn->prepare(
+                    "DELETE FROM games WHERE id = ?"
+                );
+
+                $stmt->bind_param("i", $id);
+
+                if ($stmt->execute()) {
+
+                    removeGameImage($game["image"]);
+
+                    $_SESSION["admin_success"] =
+                        "Game deleted successfully!";
+
+                    $stmt->close();
+
+                    header("Location: admin.php");
+                    exit;
+
+                } else {
+
+                    $error = "Unable to delete game: " . $stmt->error;
+
+                }
+
+                $stmt->close();
+            }
         }
     }
 }
 
-/* DELETE GAME */
-if ($_SERVER["REQUEST_METHOD"] === "POST" &&
-    isset($_POST["delete_game"])) {
+/* =====================================
+   GET GAME FOR EDITING
+===================================== */
 
-    $id = (int)($_POST["id"] ?? 0);
-
-    if ($id > 0) {
-        $stmt = $conn->prepare(
-            "DELETE FROM games WHERE id = ?"
-        );
-
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $stmt->close();
-    }
-
-    header("Location: admin.php?success=deleted");
-    exit;
-}
-
-/* EDIT: LOAD SELECTED GAME */
-$edit_game = null;
+$editGame = null;
 
 if (isset($_GET["edit"])) {
 
-    $id = (int)$_GET["edit"];
-
-    $stmt = $conn->prepare(
-        "SELECT * FROM games WHERE id = ?"
+    $editID = filter_var(
+        $_GET["edit"],
+        FILTER_VALIDATE_INT
     );
 
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
+    if ($editID) {
 
-    $result = $stmt->get_result();
-    $edit_game = $result->fetch_assoc();
+        $stmt = $conn->prepare(
+            "SELECT * FROM games WHERE id = ?"
+        );
 
-    $stmt->close();
+        $stmt->bind_param("i", $editID);
+        $stmt->execute();
+
+        $editGame = $stmt->get_result()->fetch_assoc();
+
+        $stmt->close();
+
+        if (!$editGame) {
+            $error = "The selected game could not be found.";
+        }
+    }
 }
 
-/* GET ALL GAMES */
+/* =====================================
+   RETRIEVE ALL GAMES
+===================================== */
+
 $result = $conn->query(
-    "SELECT * FROM games ORDER BY id DESC"
+    "SELECT * FROM games ORDER BY id ASC"
 );
 
-function e($value) {
-    return htmlspecialchars(
-        (string)$value,
-        ENT_QUOTES,
-        "UTF-8"
-    );
+if (!$result) {
+    die("Unable to retrieve games: " . $conn->error);
 }
+
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Project LaNL | Admin Dashboard</title>
+    <title>Project LaNL | Admin Management</title>
 
-    <link rel="stylesheet" href="admin.css">
+    <!-- CONNECT TO ADMIN CSS -->
+    <link rel="stylesheet" href="admin.css?v=4">
+
 </head>
 
 <body>
 
 <div class="admin-container">
 
-    <header class="admin-header">
-        <div>
-            <p class="eyebrow">PROJECT LANL</p>
-            <h1>Admin Dashboard</h1>
-            <p>Manage your Laro ng Lahi games.</p>
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <div class="dashboard-heading">
+
+        <span class="eyebrow">
+            PROJECT LANL | LARO NG LAHI
+        </span>
+
+        <h1>Admin Management</h1>
+
+        <p>Manage and organize traditional Filipino games.</p>
+
+    </div>
+
+
+    <!-- =====================================
+         SUCCESS MESSAGE
+    ====================================== -->
+
+    <?php if ($success !== ""): ?>
+
+        <div class="success-message">
+            <?= e($success) ?>
         </div>
 
-        <a href="Homepage.html" class="back-link">
-            View Website
-        </a>
-    </header>
-
-    <?php if (isset($_GET["success"])): ?>
-        <p class="success-message">
-            <?php
-            if ($_GET["success"] === "added") {
-                echo "Game added successfully!";
-            } elseif ($_GET["success"] === "updated") {
-                echo "Game updated successfully!";
-            } elseif ($_GET["success"] === "deleted") {
-                echo "Game deleted successfully!";
-            }
-            ?>
-        </p>
     <?php endif; ?>
 
-    <?php if ($message !== ""): ?>
-        <p class="error-message">
-            <?= e($message) ?>
-        </p>
+
+    <!-- =====================================
+         ERROR MESSAGE
+    ====================================== -->
+
+    <?php if ($error !== ""): ?>
+
+        <div class="error-message">
+            <?= e($error) ?>
+        </div>
+
     <?php endif; ?>
 
-    <!-- GAME FORM -->
+
+    <!-- =====================================
+         ADD / EDIT GAME FORM
+    ====================================== -->
+
     <section class="form-section">
 
         <h2>
-            <?= $edit_game ? "Edit Game" : "Add New Game" ?>
+            <?= $editGame ? "Edit Existing Game" : "Add New Game" ?>
         </h2>
 
-        <form method="POST" action="admin.php">
+        <form
+            action="admin.php"
+            method="POST"
+            enctype="multipart/form-data"
+        >
 
-            <input type="hidden"
-                   name="id"
-                   value="<?= e($edit_game["id"] ?? "") ?>">
+            <input
+                type="hidden"
+                name="action"
+                value="<?= $editGame ? "update_game" : "add_game" ?>"
+            >
 
-            <label>Game Name</label>
-            <input type="text"
-                   name="game_name"
-                   required
-                   value="<?= e($edit_game["game_name"] ?? "") ?>">
+            <?php if ($editGame): ?>
 
-            <label>Description</label>
-            <textarea name="description"
-                      rows="4"><?= e($edit_game["description"] ?? "") ?></textarea>
+                <input
+                    type="hidden"
+                    name="game_id"
+                    value="<?= e($editGame["id"]) ?>"
+                >
 
-            <label>Number of Players</label>
-            <input type="text"
-                   name="players"
-                   placeholder="At least 3 players"
-                   value="<?= e($edit_game["players"] ?? "") ?>">
+            <?php endif; ?>
 
-            <label>Equipment</label>
-            <textarea name="equipment"
-                      rows="3"><?= e($edit_game["equipment"] ?? "") ?></textarea>
 
-            <label>Game Mechanics</label>
-            <textarea name="mechanics"
-                      rows="4"><?= e($edit_game["mechanics"] ?? "") ?></textarea>
+            <label for="game_name">Game Name</label>
 
-            <label>Instructions</label>
-            <textarea name="instructions"
-                      rows="5"><?= e($edit_game["instructions"] ?? "") ?></textarea>
+            <input
+                type="text"
+                id="game_name"
+                name="game_name"
+                placeholder="Enter game name"
+                value="<?= e($editGame["game_name"] ?? "") ?>"
+                required
+            >
 
-            <label>Image Filename</label>
-            <input type="text"
-                   name="image"
-                   placeholder="langit-lupa.jpg"
-                   value="<?= e($edit_game["image"] ?? "") ?>">
+
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Enter game description"
+                required
+            ><?= e($editGame["description"] ?? "") ?></textarea>
+
+
+
+
+            <label for="equipment">Equipment</label>
+
+            <textarea
+                id="equipment"
+                name="equipment"
+                placeholder="Enter required equipment"
+            ><?= e($editGame["equipment"] ?? "") ?></textarea>
+
+
+            <label for="mechanics">Game Mechanics</label>
+
+            <textarea
+                id="mechanics"
+                name="mechanics"
+                placeholder="Enter game mechanics"
+            ><?= e($editGame["mechanics"] ?? "") ?></textarea>
+
+
+            <label for="instructions">Instructions</label>
+
+            <textarea
+                id="instructions"
+                name="instructions"
+                placeholder="Enter game instructions"
+            ><?= e($editGame["instructions"] ?? "") ?></textarea>
+
+
+            <?php if ($editGame && !empty($editGame["image"])): ?>
+
+                <label>Current Game Image</label>
+
+                <img
+                    src="<?= e($editGame["image"]) ?>"
+                    alt="Current game image"
+                    class="game-image"
+                >
+
+            <?php endif; ?>
+
+
+            <label for="image">
+                <?= $editGame ? "Replace Game Image (Optional)" : "Upload Game Image" ?>
+            </label>
+
+            <input
+                type="file"
+                id="image"
+                name="image"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+            >
+
+            <p class="upload-note">
+                Accepted formats: JPG, PNG, GIF, WEBP.
+                Maximum size: 5MB.
+                <?= $editGame ? "Leave empty to keep the current image." : "" ?>
+            </p>
+
 
             <div class="form-buttons">
 
-                <button type="submit" name="save_game">
-                    <?= $edit_game ? "Update Game" : "Add Game" ?>
+                <button type="submit">
+                    <?= $editGame ? "UPDATE GAME" : "ADD GAME" ?>
                 </button>
 
-                <?php if ($edit_game): ?>
+                <?php if ($editGame): ?>
+
                     <a href="admin.php" class="cancel-button">
-                        Cancel
+                        CANCEL
                     </a>
+
                 <?php endif; ?>
 
             </div>
@@ -251,62 +607,138 @@ function e($value) {
 
     </section>
 
-    <!-- GAME LIST -->
+
+    <!-- =====================================
+         EXISTING GAMES
+    ====================================== -->
+
     <section class="games-section">
 
-        <h2>Manage Games</h2>
+        <h2>Existing Games</h2>
 
         <div class="table-wrapper">
 
             <table>
 
                 <thead>
+
                     <tr>
-                        <th>ID</th>
+                        <th>Image</th>
                         <th>Game Name</th>
+                        <th>Description</th>
                         <th>Players</th>
                         <th>Actions</th>
                     </tr>
+
                 </thead>
 
                 <tbody>
 
-                <?php while ($game = $result->fetch_assoc()): ?>
+                    <?php if ($result->num_rows > 0): ?>
 
-                    <tr>
-                        <td><?= e($game["id"]) ?></td>
+                        <?php while ($game = $result->fetch_assoc()): ?>
 
-                        <td><?= e($game["game_name"]) ?></td>
+                            <tr>
 
-                        <td><?= e($game["players"]) ?></td>
+                                <!-- IMAGE -->
 
-                        <td class="actions">
+                                <td>
 
-                            <a href="admin.php?edit=<?= e($game["id"]) ?>"
-                               class="edit-button">
-                                Edit
-                            </a>
+                                    <?php if (!empty($game["image"])): ?>
 
-                            <form method="POST"
-                                  action="admin.php"
-                                  onsubmit="return confirm('Delete this game?');">
+                                        <img
+                                            src="<?= e($game["image"]) ?>"
+                                            alt="<?= e($game["game_name"]) ?>"
+                                            class="game-image"
+                                        >
 
-                                <input type="hidden"
-                                       name="id"
-                                       value="<?= e($game["id"]) ?>">
+                                    <?php else: ?>
 
-                                <button type="submit"
-                                        name="delete_game"
-                                        class="delete-button">
-                                    Delete
-                                </button>
+                                        <span>No Image</span>
 
-                            </form>
+                                    <?php endif; ?>
 
-                        </td>
-                    </tr>
+                                </td>
 
-                <?php endwhile; ?>
+
+                                <!-- GAME NAME -->
+
+                                <td>
+                                    <?= e($game["game_name"]) ?>
+                                </td>
+
+
+                                <!-- DESCRIPTION -->
+
+                                <td>
+                                    <?= e($game["description"]) ?>
+                                </td>
+
+
+                                <!-- PLAYERS -->
+
+                                <td>
+                                    <?= e($game["players"]) ?>
+                                </td>
+
+
+                                <!-- ACTIONS -->
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <a
+                                            href="admin.php?edit=<?= (int)$game["id"] ?>"
+                                            class="edit-button"
+                                        >
+                                            EDIT
+                                        </a>
+
+                                        <form
+                                            action="admin.php"
+                                            method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this game?');"
+                                        >
+
+                                            <input
+                                                type="hidden"
+                                                name="action"
+                                                value="delete_game"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="game_id"
+                                                value="<?= (int)$game["id"] ?>"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="delete-button"
+                                            >
+                                                DELETE
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        <?php endwhile; ?>
+
+                    <?php else: ?>
+
+                        <tr>
+                            <td colspan="5">
+                                No games available.
+                            </td>
+                        </tr>
+
+                    <?php endif; ?>
 
                 </tbody>
 
@@ -315,6 +747,29 @@ function e($value) {
         </div>
 
     </section>
+
+
+    <!-- =====================================
+         ADMIN NAVIGATION
+    ====================================== -->
+
+    <div class="admin-navigation">
+
+        <a
+            href="Homepage.html"
+            class="admin-link website-link"
+        >
+            GO BACK TO WEBSITE
+        </a>
+
+        <a
+            href="admin_logout.php"
+            class="admin-link logout-link"
+        >
+            LOG OUT
+        </a>
+
+    </div>
 
 </div>
 

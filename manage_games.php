@@ -49,7 +49,7 @@ if (!$result) {
     <?php endif; ?>
 
     <!-- Back to Dashboard -->
-    <a href="admin_dashboard.php" class="back-button">
+    <a href="admin.php" class="back-button">
         Back to Dashboard
     </a>
 

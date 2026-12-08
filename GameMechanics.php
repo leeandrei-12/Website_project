@@ -53,7 +53,7 @@ function safeDisplay($value) {
         </h1>
 
         <!-- Page Heading -->
-        <h2 class="page-heading">GAME MECHANICS</h2>
+        <h2 class="page-heading">GAME INFORMATION</h2>
 
 
         <!-- THREE INFORMATION PANELS -->
@@ -62,12 +62,12 @@ function safeDisplay($value) {
             <!-- NUMBER OF PLAYERS -->
             <section class="information-card">
 
-                <h3>Number of Players</h3>
+                <h3>Game Mechanics</h3>
 
                 <div class="card-content">
 
                     <p>
-                        <?= safeDisplay($game["players"]) ?>
+                        <?= safeDisplay($game["mechanics"]) ?>
                     </p>
 
                 </div>
@@ -78,7 +78,7 @@ function safeDisplay($value) {
             <!-- MATERIALS -->
             <section class="information-card">
 
-                <h3>Materials</h3>
+                <h3>Equipment</h3>
 
                 <div class="card-content">
 
@@ -98,11 +98,6 @@ function safeDisplay($value) {
 
                 <div class="card-content">
 
-                    <h4>Game Mechanics</h4>
-
-                    <p>
-                        <?= safeDisplay($game["mechanics"]) ?>
-                    </p>
 
                     <h4>Instructions</h4>
 

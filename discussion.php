@@ -118,25 +118,26 @@ if (!$result) {
     <title>Discussion Board | LARO NG LAHI</title>
 
     <link rel="stylesheet" href="discussion.css">
+    <link rel="stylesheet" href="navbar.css">
 </head>
 
 <body class="background">
 
     <!-- NAVIGATION BAR -->
-    <nav class="navbar">
+            <nav class="navbar">
 
-        <a href="Homepage.html" class="brand">
-            LARO NG LAHI
-        </a>
+            <div class="logo">
+                ᜎᜇᜓ ᜅ᜔ ᜎᜑᜒ
+            </div>
 
-        <ul class="nav-links">
-            <li><a href="Homepage.html">Home</a></li>
-            <li><a href="About.html">About</a></li>
-            <li><a href="GamePanel.php">Games</a></li>
-            <li><a href="discussion.php">Discussion Board</a></li>
-        </ul>
+            <ul class="nav-links">
+                <li><a href="Homepage.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="menu.html">MAIN MENU</a></li>
+                <li><a href="admin_login.php">ADMIN</a></li>
+            </ul>
 
-    </nav>
+        </nav>
 
     <!-- HEADER -->
     <header class="board-header">
