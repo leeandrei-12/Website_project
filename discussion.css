@@ -182,3 +182,38 @@ body, body.background {
   border: none;
   background: transparent;
 }
+.actions-cell {
+  white-space: nowrap;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  color: #d99b38;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn:hover {
+  background-color: rgba(217, 155, 56, 0.14);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.icon-edit:hover {
+  color: #f5ebd6;
+}
+
+.icon-delete:hover {
+  color: #e06c53;
+}

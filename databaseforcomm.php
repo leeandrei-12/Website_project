@@ -210,7 +210,7 @@ $result = $conn->query($sql_view);
                 <th>Actions</th>
             </tr>
         </thead>
-       <?php
+      <?php
 if ($result && $result->num_rows > 0) {
     while ($row = mysqli_fetch_assoc($result)) {
         $id = (int) $row['id'];
@@ -220,9 +220,22 @@ if ($result && $result->num_rows > 0) {
         echo "<tr>
             <td>{$safeUser}</td>
             <td>{$safeComment}</td>
-            <td>
-                <a href='?updateid={$id}'>Update</a>
-                <a href='?delete={$id}' onclick=\"return confirm('Are you sure you want to delete this comment?');\">Delete</a>
+            <td class='actions-cell'>
+                <a href='?updateid={$id}' class='icon-btn icon-edit' title='Edit' aria-label='Edit'>
+                    <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+                        <path d='M12 20h9'></path>
+                        <path d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'></path>
+                    </svg>
+                </a>
+                <a href='?delete={$id}' class='icon-btn icon-delete' title='Delete' aria-label='Delete' onclick=\"return confirm('Are you sure you want to delete this comment?');\">
+                    <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+                        <polyline points='3 6 5 6 21 6'></polyline>
+                        <path d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'></path>
+                        <path d='M10 11v6'></path>
+                        <path d='M14 11v6'></path>
+                        <path d='M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'></path>
+                    </svg>
+                </a>
             </td>
         </tr>";
     }
