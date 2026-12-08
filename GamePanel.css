@@ -236,36 +236,76 @@ body {
     color: #e6dcc8;
 }
 
-.game-details h3 {
-    font-size: 25px;
+/* GAME NAME */
+.game-name h3 {
+    font-size: 35px;
     color: #b98239;
+
+    text-align: center;
 
     margin-top: 12px;
     margin-bottom: 3px; 
 }
 
-.game-details p {
-    font-size: 18px;
+.game-name p {
+    font-size: 35px;
     line-height: 1.5;
 
-    text-align: justify;
+    color: #ffffff;
+
+    text-align: center;
 
     margin-bottom: 7px;
+
+    transform: translateY(15%)
 }
 
-.game-details ol {
-    padding-left: 20px;
-    margin-top: 5px;
-    margin-bottom: 10px;
+/* GAME DESCRIPTION */
+.game-description h3 {
+    font-size: 35px;
+    color: #b98239;
 
-    color: #e6dcc8;
-    font-size: 18px;
-    line-height: 1.6;
+    text-align: center;
+
+    transform: translateY(60%)
+}
+
+.game-description p {
+    font-size: 25px;
+    line-height: 1.5;
+
+    color: #ffffff;
+
     text-align: justify;
+
+    transform: translateY(20%)
 }
 
-.game-details ol li {
-    margin-bottom: 5px;
+/* Next Panel Button */
+.arrow.down {
+    transform: translate(160%, 295px);
+
+    width: 150px;  
+    height: 40px; 
+
+    background: #b98239;
+    border: 2px solid #775221;
+    border: 50%;
+
+    font-size: 20px;
+    font-weight: bold;
+    color: #56351f;
+
+    cursor: pointer;
+    padding: 0;
+
+    transition: 0.2s;
+    z-index: 3;
+}
+
+.arrow.down:hover {
+    color: #E5B65D;
+    transform: translate(160%, 295px) scale(1.2);
 }
 
 /* RESPONSIVE DESIGN */
