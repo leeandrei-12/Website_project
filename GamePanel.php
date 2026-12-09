@@ -40,6 +40,7 @@ if ($gamesJSON === false) {
 
     <link rel="stylesheet" href="GamePanel.css">
     <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="footer.css">
 </head>
 
 <body>
@@ -54,7 +55,7 @@ if ($gamesJSON === false) {
         <ul class="nav-links">
             <li><a href="Homepage.html">HOME</a></li>
             <li><a href="about.html">ABOUT</a></li>
-            <li><a href="Mainmenu.html">MAIN MENU</a></li>
+            <li><a href="menu.html">MAIN MENU</a></li>
             <li><a href="admin_login.php">ADMIN</a></li>
         </ul>
 
@@ -68,7 +69,6 @@ if ($gamesJSON === false) {
 
             <h1 id="game-title">Loading...</h1>
 
-            <!-- GAME IMAGE -->
             <img id="game-image" src="" alt="Game Image">
 
             <!-- LEFT ARROW -->
@@ -86,7 +86,6 @@ if ($gamesJSON === false) {
 
         </div>
 
-                
         <!-- GAME DESCRIPTION PANEL -->
         <div class="game-information">
 
@@ -112,14 +111,13 @@ if ($gamesJSON === false) {
 
         </div>
 
-
-                </button>
-
-            </div>
-
-        </div>
-
     </div>
+    <!-- END MAIN CONTAINER -->
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 PROJECT LaNL | Laro Ng Lahi, Reviving the Nostalgia</p>
+    </footer>
 
     <!-- PASS DATABASE DATA TO JAVASCRIPT -->
     <script>
